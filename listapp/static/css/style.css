@@ -1,0 +1,151 @@
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+
+    margin: 0;
+    padding: 40px;
+    color: #333;
+}
+
+.card {
+    background: #ffffff;
+    max-width: 1000px;
+    margin: auto;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5em;              /* bigger font size */
+    font-weight: bold;
+    color: #008080;
+    margin-bottom: 10px;
+    letter-spacing: 2px;           /* spacing between letters */
+    text-transform: uppercase;
+    
+}
+
+.status {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-weight: bold;
+    color: #34495e;
+}
+
+.add-task {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.add-task input {
+    flex: 0.5;
+    padding: 6px,  10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 0.9em;
+}
+
+.add-task button {
+    background: #34495e;
+    color: #fff;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1.1em;   
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2); /* button shadow */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-task button:hover {
+    background: #2c3e50;
+    transform: scale(1.05); /* button grows slightly */
+    box-shadow: 0 5px 12px rgba(0,0,0,0.25);
+}
+
+h2 {
+    margin-top: 20px;
+    color: #008080;
+}
+label {
+    display: block;          /* moves label above the input */
+    font-size: 1.4em; 
+    margin-bottom: 6px;      /* space between label and input */
+    letter-spacing: 1px;
+    font-weight: bold;
+    color: #008080;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2); /* subtle glow */
+}
+
+
+.active {
+    background: #d6eaf8;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.completed {
+    background: #e8daef;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.task {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    padding: 6px;
+    background: #ffffff;
+    border-radius: 6px;
+}
+
+.btn {
+    padding: 5px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+}
+
+.complete {
+    background: #2ecc71;
+    color: #fff;
+}
+
+.delete {
+    background: #ff6f61;
+    color: #fff;
+}
+
+/* NEW: Two-column layout for tasks */
+.tasks-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;           /* space between columns */
+    align-items: flex-start;
+}
+
+.active, .completed {
+    flex: 1;  
+    min-height: 200px;  
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);         /* each column takes equal width */
+}
+
+.active:hover, .completed:hover {
+    transform: scale(1.02); /* slight zoom */
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 768px) {
+    .tasks-container {
+        flex-direction: column;
+    }
+}

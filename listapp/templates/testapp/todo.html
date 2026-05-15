@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>TO‑DO LIST</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="card">
+        <h1>TO‑DO LIST</h1>
+        <div class="status">
+            <span>{{ active_count }} ACTIVE</span>
+            <span>{{ completed_count }} COMPLETED</span>
+        </div>
+
+        
+    
+
+        <!-- Add Task Form -->
+        <form method="POST" class="add-task">
+            {% csrf_token %}
+            {{ form.title.label_tag }}
+            {{ form.title }}
+            <button type="submit">+ Add Task</button>
+        </form>
+        <div class="tasks-container">
+    <!-- Active Tasks -->
+    <div class="active">
+        <h2>Active Tasks</h2>
+        {% for task in tasks %}
+            {% if not task.completed %}
+                <div class="task">
+                    {{ task.title }}
+                    <a href="{% url 'complete_task' task.id %}" class="btn complete">Complete</a>
+                    <a href="{% url 'delete_task' task.id %}" class="btn delete">Delete</a>
+                </div>
+            {% endif %}
+        {% empty %}
+            <p>No active tasks yet!</p>
+        {% endfor %}
+    </div>
+
+    <!-- Completed Tasks -->
+    <div class="completed">
+        <h2>Completed Tasks</h2>
+        {% for task in tasks %}
+            {% if task.completed %}
+                <div class="task">
+                    <span>{{ task.title }}</span>
+                    <a href="{% url 'delete_task' task.id %}" class="btn delete">Delete</a>
+                </div>
+            {% endif %}
+        {% empty %}
+            <p>No completed tasks yet!</p>
+        {% endfor %}
+    </div>
+</div>
+
+    </div>
+</body>
+</html>
